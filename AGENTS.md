@@ -20,7 +20,7 @@ Home Assistant custom integration for local control of Samsung OCF air condition
 
 ## Protocol Details
 
-- Transport: DTLS 1.2 over UDP port 49154 (pyOpenSSL `DTLS_CLIENT_METHOD`)
+- Transport: DTLS 1.2 over UDP port 49154 (pyOpenSSL `DTLS_CLIENT_METHOD`, capped with `set_max_proto_version(DTLS_MAX_VERSION)`: with OpenSSL 4.1 the DTLS 1.3-capable ClientHello is never answered and the handshake stalls)
 - Payload: CoAP (RFC 7252) with CBOR-encoded bodies
 - Auth: Self-signed EC cert with Samsung cloud UUID in subject field - device checks UUID against ACL
 - Handshake: ~4-5s initial, then persistent connection

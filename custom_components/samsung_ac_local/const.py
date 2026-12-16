@@ -14,6 +14,10 @@ DOMAIN = "samsung_ac_local"
 
 # Network
 DTLS_PORT = 49154
+# Highest DTLS version to offer (DTLS1_2_VERSION). With OpenSSL 4.1 the default
+# ClientHello is DTLS 1.3-capable; the AC answers it with a HelloVerifyRequest
+# but never with a ServerHello, so the handshake stalls until the timeout.
+DTLS_MAX_VERSION = 0xFEFD
 
 # Samsung global cloud server UUID (has full ACL access on any paired device)
 SAMSUNG_CLOUD_UUID = "ab0b0ac4-aae9-4958-a04d-8ec36fe1b2f9"
